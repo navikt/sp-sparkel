@@ -4,7 +4,7 @@ Gir faste svar på behovene `Sykepengehistorikk` og `HentInfotrygdutbetalinger` 
 
 ## Hva appen gjør
 
-- Tar imot historikken en person skal ha, gjennom HTTP-endepunkter. [spleis-testdata](https://github.com/navikt/helse-spleis-testdata) bruker dem.
+- Tar imot historikken en person skal ha, gjennom HTTP-endepunkter. [spleis-testdata](https://github.com/navikt/sp-spleis-testdata) bruker dem.
 - Svarer på behovene på rapiden med historikken som er satt opp for personen.
 
 Kjører bare i dev-gcp.
