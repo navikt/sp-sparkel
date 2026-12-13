@@ -1,7 +1,7 @@
 [versions]
 sykepengerGradlePlugins = "20261213.1315"
 rapidsAndRivers = "2026111908531795074794"
-tbdLibs = "20261210.0930"
+tbdLibs = "20261213.0952"
 sp-libs = "20261213.1335"
 avro = "1.12.2"
 flyway = "13.13.0"
