@@ -1,4 +1,4 @@
-rootProject.name = "sparkelapper"
+rootProject.name = "sp-sparkel-parent"
 include(
     "aap",
     "aareg",

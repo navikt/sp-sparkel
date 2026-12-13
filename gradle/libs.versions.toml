@@ -1,8 +1,8 @@
 [versions]
-sykepengerGradlePlugins = "20261209.1504"
+sykepengerGradlePlugins = "20261213.1315"
 rapidsAndRivers = "2026111908531795074794"
 tbdLibs = "20261210.0930"
-sykepengerLibs = "20261201.1521"
+sp-libs = "20261213.1335"
 avro = "1.12.2"
 flyway = "13.13.0"
 h2 = "2.5.252"
@@ -42,9 +42,9 @@ tbd-libs-retry = { module = "com.github.navikt.tbd-libs:retry", version.ref = "t
 tbd-libs-spedisjon-client = { module = "com.github.navikt.tbd-libs:spedisjon-client", version.ref = "tbdLibs" }
 tbd-libs-speed-client = { module = "com.github.navikt.tbd-libs:speed-client", version.ref = "tbdLibs" }
 
-sykepenger-libs-logging = { module = "no.nav.sykepenger.libs:logging", version.ref = "sykepengerLibs" }
-sykepenger-libs-record-consumer = { module = "no.nav.sykepenger.libs:record-consumer", version.ref = "sykepengerLibs" }
-sykepenger-libs-testing = { module = "no.nav.sykepenger.libs:testing", version.ref = "sykepengerLibs" }
+sp-libs-logging = { module = "no.nav.sykepenger.libs:sp-libs-logging", version.ref = "sp-libs" }
+sp-libs-record-consumer = { module = "no.nav.sykepenger.libs:sp-libs-record-consumer", version.ref = "sp-libs" }
+sp-libs-testing = { module = "no.nav.sykepenger.libs:sp-libs-testing", version.ref = "sp-libs" }
 
 ktor-client-apache = { module = "io.ktor:ktor-client-apache" }
 ktor-client-auth = { module = "io.ktor:ktor-client-auth-jvm" }
@@ -67,6 +67,6 @@ ktor-server-status-pages = { module = "io.ktor:ktor-server-status-pages-jvm" }
 ktor-server-test-host = { module = "io.ktor:ktor-server-test-host" }
 
 [plugins]
-sykepenger-deployable = { id = "no.nav.sykepenger.deployable", version.ref = "sykepengerGradlePlugins" }
-sykepenger-kotlin = { id = "no.nav.sykepenger.kotlin", version.ref = "sykepengerGradlePlugins" }
-sykepenger-root = { id = "no.nav.sykepenger.root", version.ref = "sykepengerGradlePlugins" }
+sykepenger-deployable = { id = "no.nav.sykepenger.gradle-plugins.deployable", version.ref = "sykepengerGradlePlugins" }
+sykepenger-kotlin = { id = "no.nav.sykepenger.gradle-plugins.kotlin", version.ref = "sykepengerGradlePlugins" }
+sykepenger-root = { id = "no.nav.sykepenger.gradle-plugins.root", version.ref = "sykepengerGradlePlugins" }

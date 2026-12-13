@@ -32,10 +32,13 @@ De fleste appene lytter etter behov på rapiden, henter data fra én ekstern kil
 
 Modulene [felles](felles) og [infotrygd](infotrygd/README.md) er biblioteker som appene deler.
 
+Imaget til hver app heter `sp-sparkel-[modul]`, for eksempel `sp-sparkel-aap`. Nais-applikasjonene heter av historiske grunner `sparkel-[modul]` og ikke `sp-sparkel-[modul]`.
+
 ## Legge til en ny gradle-modul
 
 1. Lag en mappe og sørg for at det finnes en `build.gradle.kts` der, som tar i bruk
-   `no.nav.sykepenger.kotlin` (bibliotek) eller `no.nav.sykepenger.deployable` (app)
+   `no.nav.sykepenger.gradle-plugins.kotlin` (bibliotek) eller
+   `no.nav.sykepenger.gradle-plugins.deployable` (app)
 2. Legg modulen inn i `include(...)` i `settings.gradle.kts`
 3. Lag App.kt i `src/main/kotlin/no/nav/helse/sparkel/[app]`
 
@@ -45,9 +48,10 @@ Hver app har sin egen `main-[app].yml`-workflow som bygger, tester, lager image 
 deployer med `nais apply`. Navnet på appen er prefikset med `sparkel-`, så navnet på
 modulen skal være uten.
 
-1. Gjør 'Legge til en ny gradle-modul', med `no.nav.sykepenger.deployable`.
+1. Gjør 'Legge til en ny gradle-modul', med `no.nav.sykepenger.gradle-plugins.deployable`.
    Mappenavnet korresponderer med appnavnet.
-2. Sett `mainClass` og `imageName = "helse-sparkelapper-[app]"` i `sykepengerDeployable`-blokka.
+2. Sett `mainClass` i `sykepengerDeployable`-blokka. Pluginen gir imaget navnet
+   `sp-sparkel-[app]`.
 3. Lag `.nais/sparkel-[app].yaml` med det som er likt i alle miljøer, og en mixin
    `.nais/sparkel-[app].[miljø].yaml` (f.eks. `dev-gcp`, `prod-gcp`) med det som er spesifikt
    for hvert miljø.

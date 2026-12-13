@@ -1,10 +1,9 @@
 plugins {
-    id("no.nav.sykepenger.deployable")
+    id("no.nav.sykepenger.gradle-plugins.deployable")
 }
 
 sykepengerDeployable {
     mainClass = "no.nav.helse.sparkel.medlemskapmock.AppKt"
-    imageName = "helse-sparkelapper-medlemskap-mock"
 }
 
 dependencies {

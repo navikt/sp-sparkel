@@ -1,18 +1,17 @@
 plugins {
-    id("no.nav.sykepenger.deployable")
+    id("no.nav.sykepenger.gradle-plugins.deployable")
 }
 
 sykepengerDeployable {
     mainClass = "no.nav.helse.sparkel.skjermetendret.AppKt"
-    imageName = "helse-sparkelapper-skjermet-endret"
 }
 
 dependencies {
     implementation(project(":felles"))
     implementation(libs.tbd.libs.kafka)
-    implementation(libs.sykepenger.libs.logging)
-    implementation(libs.sykepenger.libs.record.consumer)
+    implementation(libs.sp.libs.logging)
+    implementation(libs.sp.libs.record.consumer)
 
     testImplementation(libs.rapids.and.rivers.test)
-    testImplementation(libs.sykepenger.libs.testing)
+    testImplementation(libs.sp.libs.testing)
 }

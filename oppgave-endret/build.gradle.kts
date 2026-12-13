@@ -1,10 +1,9 @@
 plugins {
-    id("no.nav.sykepenger.deployable")
+    id("no.nav.sykepenger.gradle-plugins.deployable")
 }
 
 sykepengerDeployable {
     mainClass = "no.nav.helse.sparkel.oppgaveendret.AppKt"
-    imageName = "helse-sparkelapper-oppgave-endret"
 }
 
 // Containeren har 1 GiB minne, og JVM-en bruker rundt 400 MiB utenfor heapen. Med standardverdien på 75 % kan heapen
@@ -18,8 +17,8 @@ jib {
 dependencies {
     implementation(project(":felles"))
     implementation(libs.tbd.libs.kafka)
-    implementation(libs.sykepenger.libs.logging)
+    implementation(libs.sp.libs.logging)
 
     testImplementation(libs.rapids.and.rivers.test)
-    testImplementation(libs.sykepenger.libs.testing)
+    testImplementation(libs.sp.libs.testing)
 }
