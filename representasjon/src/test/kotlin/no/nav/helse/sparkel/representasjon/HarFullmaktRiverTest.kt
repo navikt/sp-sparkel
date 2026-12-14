@@ -5,6 +5,7 @@ import com.github.navikt.tbd_libs.azure.AzureTokenProvider
 import com.github.navikt.tbd_libs.rapids_and_rivers.test_support.TestRapid
 import com.github.navikt.tbd_libs.result_object.Result
 import com.github.tomakehurst.wiremock.WireMockServer
+import com.github.tomakehurst.wiremock.client.WireMock.anyUrl
 import com.github.tomakehurst.wiremock.client.WireMock.badRequest
 import com.github.tomakehurst.wiremock.client.WireMock.containing
 import com.github.tomakehurst.wiremock.client.WireMock.equalTo
@@ -59,7 +60,6 @@ internal class HarFullmaktRiverTest {
     private val rapid =
         TestRapid().apply {
             HarFullmaktRiver(rapidsConnection = this, representasjonClient = representasjonClient)
-            RepresentasjonRiver(rapidsConnection = this, representasjonClient = representasjonClient)
         }
 
     @AfterEach
@@ -155,27 +155,13 @@ internal class HarFullmaktRiverTest {
     }
 
     @Test
-    fun `Fullmakt-behov besvares bare av den gamle riveren`() {
-        reprApi.stubFor(post("/api/internbruker/fullmakt/fullmaktsgiver").willReturn(okJson("[]")))
+    fun `besvarer ikke Fullmakt-behov`() {
+        reprApi.stubFor(post(anyUrl()).willReturn(okJson("[]")))
 
         rapid.sendTestMessage(lagHarFullmaktBehov(behov = "Fullmakt"))
 
-        assertEquals(1, rapid.inspektør.size)
-        val løsning = rapid.inspektør.message(0).path("@løsning")
-        assertEquals(listOf("Fullmakt"), løsning.propertyNames().toList())
-        reprApi.verify(0, postRequestedFor(urlEqualTo(endepunkt)))
-    }
-
-    @Test
-    fun `HarFullmakt-behov besvares bare av den nye riveren`() {
-        reprApi.stubFor(post(endepunkt).willReturn(okJson("[]")))
-
-        rapid.sendTestMessage(lagHarFullmaktBehov())
-
-        assertEquals(1, rapid.inspektør.size)
-        val løsning = rapid.inspektør.message(0).path("@løsning")
-        assertEquals(listOf("HarFullmakt"), løsning.propertyNames().toList())
-        reprApi.verify(0, postRequestedFor(urlEqualTo("/api/internbruker/fullmakt/fullmaktsgiver")))
+        assertEquals(0, rapid.inspektør.size)
+        reprApi.verify(0, postRequestedFor(anyUrl()))
     }
 
     private fun TestRapid.RapidInspector.harFullmakt() =

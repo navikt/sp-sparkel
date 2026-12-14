@@ -1,8 +1,6 @@
 # sparkel-representasjon
 
-Svarer på behovene `Fullmakt` og `HarFullmakt`: om noen har fullmakt til å handle på vegne av personen.
-
-`HarFullmakt` svarer bare ja eller nei på om personen har en aktiv fullmakt på sykepenger, og bruker v2 av `repr-api`. `Fullmakt` bruker v1 og fjernes før v1 slås av.
+Svarer på behovet `HarFullmakt`: om personen har en aktiv fullmakt på sykepenger, det vil si at noen kan handle på vegne av personen. Svaret er bare ja eller nei og hentes fra v2 av `repr-api`.
 
 Spesialist bruker svaret til å vise saksbehandleren at personen har en fullmektig.
 

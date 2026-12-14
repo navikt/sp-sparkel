@@ -30,6 +30,5 @@ internal fun createApp(env: Map<String, String>): RapidsConnection =
                 scope = env.getValue("REPR_API_SCOPE"),
             )
 
-        RepresentasjonRiver(rapidsConnection = this, representasjonClient = representasjonClient)
         HarFullmaktRiver(rapidsConnection = this, representasjonClient = representasjonClient)
     }

@@ -15,7 +15,6 @@ dependencies {
     implementation(libs.sp.libs.logging)
 
     testImplementation(libs.rapids.and.rivers.test)
-    testImplementation(libs.mockk)
     testImplementation(libs.sp.libs.testing)
     testImplementation(libs.wiremock) { exclude(group = "junit") }
 }
